@@ -129,5 +129,5 @@ EMAIL_HOST = 'smtp.yandex.ru'  # или другой SMTP
 EMAIL_PORT = 465
 EMAIL_USE_SSL = True
 EMAIL_HOST_USER = 'jaroslav.cukushik@yandex.ru'
-EMAIL_HOST_PASSWORD = 'zucemnfxslgxkcsm'
+EMAIL_HOST_PASSWORD = '....'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
