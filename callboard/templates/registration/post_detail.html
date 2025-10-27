@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p><strong>Категория:</strong> {{ post.get_category_display }}</p>
+<p><em>Автор: {{ post.author.username }} | {{ post.created_at|date:"d.m.Y H:i" }}</em></p>
+<div>{{ post.content|safe }}</div>
+
+<hr>
+<h3>Отклики ({{ post.responses.count }})</h3>
+{% if user.is_authenticated and user != post.author %}
+    <a href="{% url 'add_response' post.pk %}">Оставить отклик</a>
+{% endif %}
+
+{% for response in post.responses.all %}
+    <div style="margin: 10px 0; padding: 10px; background: #f9f9f9;">
+        <p><strong>{{ response.author.username }}</strong> ({{ response.created_at|date:"d.m.Y H:i" }}):
+            {% if response.accepted %}<span style="color:green">✅ Принят</span>{% endif %}
+        </p>
+        <p>{{ response.text }}</p>
+    </div>
+{% empty %}
+    <p>Откликов пока нет.</p>
+{% endfor %}
+{% endblock %}

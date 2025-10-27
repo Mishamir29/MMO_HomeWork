@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Отклики на мои объявления</h2>
+
+{% if responses %}
+    {% for response in responses %}
+        <div style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+            <p><strong>Объявление:</strong> <a href="{% url 'post_detail' response.post.pk %}">{{ response.post.title }}</a></p>
+            <p><strong>Отклик от:</strong> {{ response.author.username }} ({{ response.created_at|date:"d.m.Y H:i" }})</p>
+            <p>{{ response.text }}</p>
+            {% if not response.accepted %}
+                <a href="{% url 'accept_response' response.pk %}" style="color:green;">Принять</a>
+            {% else %}
+                <span style="color:green;">✅ Принят</span>
+            {% endif %}
+            <a href="{% url 'delete_response' response.pk %}" style="color:red; margin-left: 10px;">Удалить</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Нет откликов.</p>
+{% endif %}
+{% endblock %}

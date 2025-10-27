@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Оставить отклик</h2>
+<p>На объявление: <strong>{{ post.title }}</strong></p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить отклик</button>
+</form>
+<a href="{% url 'post_detail' post.pk %}">← Назад</a>
+{% endblock %}
