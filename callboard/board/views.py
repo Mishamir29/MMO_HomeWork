@@ -10,9 +10,11 @@ class PostListView(ListView):
     context_object_name = 'posts'
     ordering = ['-created_at']
 
+
 class PostDetailView(DetailView):
     model = Post
     template_name = 'post_detail.html'
+
 
 class PostCreateView(LoginRequiredMixin, CreateView):
     model = Post
@@ -24,17 +26,19 @@ class PostCreateView(LoginRequiredMixin, CreateView):
         form.instance.author = self.request.user
         return super().form_valid(form)
 
+
 class PostUpdateView(LoginRequiredMixin, UpdateView):
     model = Post
     fields = ['title', 'content', 'category']
     template_name = 'post_form.html'
     success_url = reverse_lazy('post_list')
 
+
 class PostDeleteView(LoginRequiredMixin, DeleteView):
     model = Post
     success_url = reverse_lazy('post_list')
 
-# Отклик
+
 class ResponseCreateView(LoginRequiredMixin, CreateView):
     model = Response
     fields = ['text']
@@ -53,7 +57,7 @@ class ResponseCreateView(LoginRequiredMixin, CreateView):
     def get_success_url(self):
         return reverse_lazy('post_detail', kwargs={'pk': self.kwargs['post_id']})
 
-# Личный кабинет: отклики на мои объявления
+
 class MyResponsesView(LoginRequiredMixin, ListView):
     model = Response
     template_name = 'my_responses.html'

@@ -1,6 +1,5 @@
 from django.db import models
 
-# news/models.py или board/models.py — в зависимости от названия приложения
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import RegexValidator

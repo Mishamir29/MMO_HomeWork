@@ -12,6 +12,4 @@ urlpatterns = [
     path('my-responses/', views.MyResponsesView.as_view(), name='my_responses'),
     path('response/<int:response_id>/accept/', views.accept_response, name='accept_response'),
     path('response/<int:response_id>/delete/', views.delete_response, name='delete_response'),
-    path('signup/', views.signup, name='signup'),
-    path('confirm/', views.confirm_email, name='confirm_email'),
 ]
