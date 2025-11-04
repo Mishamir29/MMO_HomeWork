@@ -1,0 +1,28 @@
+<!-- templates/post_form.html -->
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if object %}Редактировать объявление{% else %}Создать объявление{% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if object %}
+            Редактировать объявление "{{ object.title }}"
+        {% else %}
+            Создать новое объявление
+        {% endif %}
+    </h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }} <!-- Выводим поля формы -->
+        <button type="submit">
+            {% if object %}
+                Сохранить изменения
+            {% else %}
+                Опубликовать
+            {% endif %}
+        </button>
+    </form>
+{% endblock %}
