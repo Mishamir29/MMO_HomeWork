@@ -43,12 +43,4 @@ class Response(models.Model):
         return f'Response by {self.author.username} to {self.post.title}'
 
 
-class OneTimeCode(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    code = models.CharField(max_length=6)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f'Code for {self.user.email}'
-
 # Create your models here.
